@@ -45,6 +45,10 @@
     background: white;
 }
 
+.avatar-option:hover {
+    transform: scale(1.05);
+}
+
 .avatar-option img {
     display: block;
     width: 100%;
@@ -79,6 +83,24 @@
 
 .avatar-option.selectionne {
     border: 4px solid purple;
+}
+
+/*close by x*/
+.x-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    margin: 0;
+    padding: 4px 10px;
+    background: none;
+    color: var(--text);
+    font-size: 30px;
+    line-height: 1;
+    text-decoration: double;
+}
+
+.x-close:hover {
+    color: var(--green-dark-grab);
 }
 
 .profil-container {
