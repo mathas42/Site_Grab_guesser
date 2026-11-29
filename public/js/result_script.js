@@ -23,6 +23,6 @@ historique.forEach((manche, index) => {
     conteneur.appendChild(round);
 
     round.addEventListener("click", () => {
-        openPopup(manche);
+        openPopuplight(manche);
     });
 });
