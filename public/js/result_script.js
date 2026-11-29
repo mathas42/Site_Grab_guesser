@@ -1,6 +1,10 @@
 const historique = JSON.parse(localStorage.getItem("historique")) || [];
 const conteneur = document.getElementById("historical");
 
+// Détection du mode Hardcore (7 manches)
+if (historique.length === 7) {
+    conteneur.classList.add("hardcore");
+}
 
 historique.forEach((manche, index) => {
     const round = document.createElement("div");
