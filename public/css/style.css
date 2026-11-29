@@ -21,6 +21,7 @@
     --line: 1px solid rgba(38, 57, 41, 0.12);
     --font-text: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --gutter: clamp(16px, 4vw, 32px);
+    --gutter: clamp(16px, 4vw, 32px);
 }
 
 html {
@@ -113,8 +114,7 @@ button:active {
 .new,
 #valider-small,
 .next-class,
-.next2-class,
-.next3-class {
+.next2-class {
     transition:
         box-shadow 0.5s ease,
         transform 0.2s ease,
@@ -135,8 +135,7 @@ button:active {
     background-color: var(--illustration);
 }
 
-.next2-class:hover,
-.next3-class:hover {
+.next2-class:hover {
     background-color: black;
 }
 
@@ -167,11 +166,6 @@ button:active {
 .next2-class,
 .next3-class {
     background-color: var(--green-dark-grab);
-}
-
-.next3-class {
-    width: 150px;
-    height: 40px;
 }
 
 #valider-small {
@@ -238,22 +232,16 @@ footer {
     }
 }
 
-.produit {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
+#valider-white {
+    color: black;
+    background-color: var(--background-site);
+    transition: all 0.1s ease;
 }
 
-.produit img {
-    width: auto;
-    max-width: 100%;
-    height: 370px;
-    transition: transform 0.2s ease;
-}
-
-.produit img:hover {
-    transform: scale(1.05);
+#valider-white:hover {
+    box-shadow: 5px 5px 10px 1px;
+    transform: scale(1.02);
+    transition: all 0.1s ease;
 }
 
 .popup-overlay {
@@ -389,7 +377,7 @@ footer {
         flex-direction: column;
     }
 
-    #new {
+    #new,#new2 {
         font-size: 30px;
     }
 
@@ -397,27 +385,11 @@ footer {
         display: none;
     }
 
-    h1,
-    h2,
-    h3 {
+    h1,h2,h3 {
         margin: 5px;
-    }
-
-    .produit {
-        font-size: small;
-    }
-
-    .produit img {
-        height: 200px;
-    }
-
-    .next3-class {
-        width: 70px;
-        height: 30px;
     }
 }
 
-/* Large screens */
 @media (min-width: 1440px) and (min-height: 800px) {
     body {
         font-size: 1.4rem;
@@ -429,17 +401,9 @@ footer {
         max-width: 1400px;
     }
 
-    #screen {
+    #screen,#screen-footer {
         font-size: 36px;
         gap: 30px;
-    }
-
-    .produit {
-        gap: 40px;
-    }
-
-    .produit img {
-        height: clamp(370px, 35vh, 550px);
     }
 
     #valider-small,
@@ -464,17 +428,9 @@ footer {
         max-width: 1700px;
     }
 
-    #screen {
+    #screen,#screen-footer {
         font-size: 44px;
         gap: 35px;
-    }
-
-    .produit {
-        gap: 50px;
-    }
-
-    .produit img {
-        height: clamp(420px, 35vh, 550px);
     }
 
     #valider-small,
