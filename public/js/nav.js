@@ -3,7 +3,7 @@ const NAV_ICONS = {
     "/dashboard":    "/images/nav/home-svgrepo-com.svg",
     "/learn":        "/images/nav/learn-svgrepo-com.svg",
     "/Hall_of_Fame": "/images/nav/trophy-svgrepo-com.svg",
-    "/admin":        "/images/nav/admin-svgrepo-com.svg",
+    "/admin":        "/images/nav/user-svgrepo-com.svg",
     settings:        "/images/nav/settings-svgrepo-com.svg",
     logout:          "/images/nav/exit-svgrepo-com.svg",
 };
