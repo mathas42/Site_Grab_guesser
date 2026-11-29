@@ -21,7 +21,7 @@ app.get("/api-docs.json", (req, res) => res.json(swaggerSpec));
 app.set("view engine", "pug");
 app.set("views", "./views");
 
-// Images, Js Files 
+// Images, Js Files
 app.use(express.static("public"));
 
 app.use(express.json());
@@ -603,10 +603,10 @@ app.post("/api/verifier", (req, res) => {
                             erreur: "Partie introuvable"
                         });
                     }
-                    
+
                     // Take the new score and the new round
                     db.query(
-                        `SELECT score, round
+                        `SELECT score, round, hard
                                  FROM partie
                                  WHERE id = ?`,
                         [partieId],
@@ -622,6 +622,7 @@ app.post("/api/verifier", (req, res) => {
                                 points: points,
                                 prix: prix,
                                 ecart: ecart,
+                                hard: Number(results[0].hard),
                                 score: Number(results[0].score),
                                 round: results[0].round
                             });
@@ -1270,7 +1271,6 @@ app.get("/api/catalogue", (req, res) => {
         );
     });
 });
-
 
 //erro 404
 app.use((req, res) => {

@@ -275,7 +275,7 @@ function valider() {
             // le numéro de la manche vient de la BDD
             if (data.hard == 1) {
                 if (data.round < 7) {
-                    document.getElementById("round").textContent = data.round + " / 5";
+                    document.getElementById("round").textContent = data.round + " / 7";
                 }
             } else {
                 if (data.round < 5) {
@@ -763,7 +763,6 @@ function iconClickAnimation(event) {
 }
 document.addEventListener("click", iconClickAnimation);
 
-
 const PAGE_NAMES = {
     "/": "Home",
     "/dashboard": "Menu",
@@ -777,14 +776,13 @@ const PAGE_NAMES = {
     "/admin": "Admin"
 };
 
-
 const OUTSIDE_MENU = ["/login", "/register"];
 
 function breadcrumb() {
     const box = document.getElementById("historic-path");
     const path = window.location.pathname.toLowerCase().replace(/\/$/, "") || "/";
     const trail = [["/", PAGE_NAMES["/"]]];
-    if (!box) return; 
+    if (!box) return;
 
     if (path !== "/") {
         if (path !== "/dashboard" && !OUTSIDE_MENU.includes(path)) {
