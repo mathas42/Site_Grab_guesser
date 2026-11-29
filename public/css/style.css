@@ -21,6 +21,7 @@
     --line: 1px solid rgba(38, 57, 41, 0.12);
     --font-text: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     --gutter: clamp(16px, 4vw, 32px);
+    --gutter: clamp(16px, 4vw, 32px);
 }
 
 html {
@@ -32,13 +33,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family:
-        system-ui,
-        -apple-system,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
+    font-family: var(--font-text);
     font-size: 1.25rem;
     color: var(--text);
     background: var(--background-site);
@@ -53,17 +48,25 @@ button {
 
 button:active {
     transform: scale(0.95) !important;
-    transition: all 0.1s ease;
+}
+
+#background,
+.bg-grab {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
 }
 
 #background {
-    isolation: isolate;
-    min-height: 100vh;
-    position: relative;
     overflow: hidden;
 }
 
-#background::before {
+.bg-grab {
+    overflow: clip;
+}
+
+#background::before,
+.bg-grab::before {
     content: "";
     position: absolute;
     inset: -20px;
@@ -73,30 +76,13 @@ button:active {
     animation: moveBackground 10s ease-in-out infinite alternate;
 }
 
-#background > * {
-    position: relative;
-    z-index: 1;
-}
-
-.bg-grab {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    min-height: 100vh;
-}
-
 .bg-grab::before {
-    content: "";
-    position: absolute;
-    inset: -20px;
-    z-index: 0;
-    pointer-events: none;
     background:
         linear-gradient(rgba(239, 245, 239, 0.7), rgba(239, 245, 239, 0.7)),
         url("/images/green_back_index.jpg") center / cover no-repeat;
-    animation: moveBackground 10s ease-in-out infinite alternate;
 }
 
+#background > *,
 .bg-grab > * {
     position: relative;
     z-index: 1;
@@ -125,11 +111,6 @@ button:active {
     background-color: var(--green-grab);
 }
 
-#new2 {
-    background-color: var(--complementary);
-    margin-bottom: 40px;
-}
-
 .new,
 #valider-small,
 .next-class,
@@ -144,23 +125,17 @@ button:active {
 #valider-small:hover {
     box-shadow: var(--glow);
     transform: var(--tilt);
-    background-color: var(--illustration);
 }
 
-.next-class:hover {
-    box-shadow: var(--glow);
-    transform: var(--tilt);
-    background-color: var(--green-grab);
+.new:hover,
+#valider-small:hover {
+    background-color: var(--illustration);
 }
 
 .next2-class:hover {
     box-shadow: var(--glow);
     transform: var(--tilt);
     background-color: black;
-}
-
-#new2:hover {
-    background-color: #c23367;
 }
 
 #home #new {
@@ -185,17 +160,13 @@ button:active {
 }
 
 #screen {
-    flex-wrap: wrap;          
-    margin: 20px;
-    gap: 20px;
-    font-size: 30px;
+    flex-wrap: wrap;
 }
 
-#screen-footer {
+#screen {
     margin: 20px;
     gap: 20px;
     font-size: 30px;
-    margin-bottom: 19%;
 }
 
 .mode-container {
@@ -212,7 +183,8 @@ button:active {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.mode-container:hover {
+.mode-container:hover,
+.stat-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
 }
@@ -244,14 +216,6 @@ button:active {
     font-size: 0.95rem;
     line-height: 1.6;
     color: var(--soft-text);
-}
-
-.mode-container .green_button {
-    width: auto;
-    height: auto;
-    margin: 0;
-    padding: 10px 22px;
-    font-size: 1rem;
 }
 
 #hardcore_mode {
@@ -301,23 +265,25 @@ footer {
 }
 
 #valider-small,
-#valider-white,
-.next-class {
+.next-class,
+.next2-class,
+.next3-class {
     width: 250px;
     height: 60px;
-    margin: 10px;
     border-radius: 40px;
     background-color: var(--green-grab);
     color: var(--card);
 }
 
+#valider-small,
+.next-class,
 .next2-class {
-    width: 250px;
-    height: 60px;
     margin: 10px;
-    border-radius: 40px;
+}
+
+.next2-class,
+.next3-class {
     background-color: var(--green-dark-grab);
-    color: var(--card);
 }
 
 #yellow {
@@ -395,12 +361,6 @@ footer {
     font-size: 16px;
 }
 
-#section-avatar {
-    margin: 30px auto;
-    max-width: 500px;
-    text-align: center;
-}
-
 #avatar-actuel {
     width: 110px;
     height: 110px;
@@ -443,15 +403,6 @@ footer {
 
 .avatar-option.selectionne {
     border-color: #8b5cf6;
-}
-
-#enregistrer-avatar {
-    padding: 10px 18px;
-    cursor: pointer;
-}
-
-#message-avatar {
-    margin-top: 12px;
 }
 
 .avatar-profil {
@@ -587,11 +538,6 @@ footer {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-}
-
 .stat-label {
     margin-bottom: 10px;
     font-family: var(--font-title);
@@ -616,7 +562,6 @@ footer {
     #title {
         font-size: clamp(2.5rem, 13vw, 3.75rem);
         line-height: 1.05;
-        text-align: center;
         text-wrap: balance;
         max-width: 9ch;
         margin: 20px auto 0;
@@ -637,7 +582,6 @@ footer {
     h1,h2,h3 {
         margin: 5px;
     }
-}
 
 @media (max-width: 480px) {
     #stats {
@@ -669,7 +613,6 @@ footer {
     }
 
     #valider-small,
-    #valider-white,
     .next-class,
     .next2-class {
         width: 280px;
@@ -692,17 +635,11 @@ footer {
 }
 
 @media (min-width: 1440px) and (min-height: 950px) {
-    body {
-        font-size: 1.4rem;
-    }
-
     .next-class {
         font-size: 60px;
     }
 
     #title {
-        font-size: clamp(100px, 7vw, 150px);
-        margin: 70px auto 50px;
         max-width: 1700px;
     }
 
@@ -712,7 +649,6 @@ footer {
     }
 
     #valider-small,
-    #valider-white,
     .next-class,
     .next2-class {
         width: 320px;
@@ -726,7 +662,6 @@ footer {
 
     #stats {
         max-width: 1100px;
-        gap: 25px;
     }
 
     .stat-card {
