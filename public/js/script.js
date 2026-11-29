@@ -349,8 +349,13 @@ function valider() {
 
             // display the correct price in RM and Euro
             let annonce2 = document.createElement("p");
-            annonce2.textContent =
-                formatPrix(prix) + " RM " + EuroChange(prix).toFixed(2) + " Euro";
+            if (window.matchMedia("(max-width: 480px)").matches) {
+                let value = document.getElementById("value");
+                value.textContent = "Your guess :  " + value.textContent;
+                annonce2.textContent = "The good answer :  " +formatPrix(prix) + " RM " + EuroChange(prix).toFixed(2) + " Euro";
+            } else {
+                annonce2.textContent = formatPrix(prix) + " RM " + EuroChange(prix).toFixed(2) + " Euro";
+            }
             document.querySelector(".annonce222").appendChild(annonce2);
 
             // display the gap bewteen the answer and the good
