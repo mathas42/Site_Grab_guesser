@@ -1,13 +1,14 @@
 .round {
     display: flex;
-    flex: 1 1 150px;
-    max-width: 180px;
-    min-width: 130px;
-    min-height: 350px;
+    flex: 1 1 220px;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    width: 100%;
+    max-width: 220px;
+    min-width: 0;
+    min-height: 350px;
     padding: 15px;
     box-sizing: border-box;
     background: var(--card);
@@ -26,7 +27,7 @@
 .round img {
     display: block;
     width: 100%;
-    max-height: 180px;
+    height: 170px;
     object-fit: cover;
     border-radius: 12px;
 }
@@ -77,13 +78,12 @@
 }
 
 #historical {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: stretch;
-    justify-content: center;
+    justify-items: center;
     gap: 18px;
     width: min(1200px, 94%);
-    height: auto;
     margin: 20px auto;
     padding: 25px;
     box-sizing: border-box;
@@ -92,6 +92,43 @@
     border: 2px solid var(--green-white-grab);
     border-radius: 20px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+#historical:not(.hardcore) .round {
+    width: 100%;
+    max-width: 220px;
+    min-width: 0;
+}
+
+#historical.hardcore {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    justify-items: center;
+    align-items: stretch;
+    gap: 18px;
+}
+
+#historical.hardcore .round {
+    width: 100%;
+    max-width: 220px;
+    min-width: 0;
+}
+
+#historical.hardcore .round:nth-child(-n+4) {
+    grid-column: span 3;
+}
+
+
+#historical.hardcore .round:nth-child(5) {
+    grid-column: 2 / span 3;
+}
+
+#historical.hardcore .round:nth-child(6) {
+    grid-column: 5 / span 4;
+}
+
+#historical.hardcore .round:nth-child(7) {
+    grid-column: 9 / span 3;
 }
 
 #home {
@@ -107,6 +144,7 @@
     text-align: center;
     margin: 15px 0;
 }
+
 
 #display_score {
     display: flex;
@@ -173,7 +211,6 @@
 
 .scoreboard tbody tr:nth-child(even),
 .scoreboard2 tbody tr:nth-child(even) {
-    background: var(--green-white-grab);
     background: color-mix(in srgb, var(--green-white-grab) 35%, white);
 }
 
@@ -231,8 +268,6 @@
     border-radius: 50%;
 }
 
-/* Responsive */
-
 @media (max-width: 768px) {
 
     #result {
@@ -245,19 +280,34 @@
         width: 96%;
         gap: 12px;
         padding: 15px;
-        box-sizing: border-box;
+        border: none;
+        box-shadow: none;
     }
 
     .round {
         flex: 1 1 140px;
         max-width: 180px;
-        min-width: 120px;
         min-height: 320px;
         padding: 12px;
     }
 
     .round img {
-        max-height: 150px;
+        height: 150px;
+    }
+
+    #historical.hardcore {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #historical.hardcore .round:nth-child(n) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    #historical.hardcore .round:nth-child(7) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 50%;
     }
 
     #display_score {
@@ -285,6 +335,16 @@
     .avatar-option {
         width: 62px;
         height: 62px;
+    }
+
+    #historical:not(.hardcore) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #historical .round:nth-child(5) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 50%;
     }
 }
 
@@ -322,13 +382,16 @@
     }
 
     .round img {
-        width: 100%;
-        max-height: 125px;
+        height: 125px;
         border-radius: 9px;
     }
 
     .round:hover {
         transform: none;
+    }
+
+    #historical.hardcore .round:nth-child(7) {
+        width: 50%;
     }
 
     #game_user {
@@ -421,7 +484,18 @@
     }
 
     .round img {
-        max-height: 150px;
+        height: 150px;
+    }
+
+    #historical.hardcore {
+        grid-template-columns: 1fr;
+    }
+
+    #historical.hardcore .round:nth-child(n) {
+        grid-column: 1;
+        width: 100%;
+        max-width: 220px;
+        justify-self: center;
     }
 
     #display_score {
@@ -444,5 +518,4 @@
         width: 50px;
         height: 50px;
     }
-
 }
