@@ -17,6 +17,10 @@
     --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     --glow: 0 0 10px var(--green-grab);
     --tilt: rotate3d(-0.5, 1, 0.05, 20deg) scale(1.05);
+    --shadow-lg: 0 14px 40px rgba(38, 57, 41, 0.18);
+    --line: 1px solid rgba(38, 57, 41, 0.12);
+    --font-text: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --gutter: clamp(16px, 4vw, 32px);  
 }
 
 html {
@@ -65,9 +69,7 @@ button:active {
     inset: -20px;
     z-index: 0;
     pointer-events: none;
-
     background: url("/images/green_back_index.jpg") center / cover no-repeat;
-
     animation: moveBackground 10s ease-in-out infinite alternate;
 }
 
@@ -79,7 +81,7 @@ button:active {
 .bg-grab {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    overflow: clip;
     min-height: 100vh;
 }
 
@@ -89,11 +91,9 @@ button:active {
     inset: -20px;
     z-index: 0;
     pointer-events: none;
-
     background:
         linear-gradient(rgba(239, 245, 239, 0.7), rgba(239, 245, 239, 0.7)),
         url("/images/green_back_index.jpg") center / cover no-repeat;
-
     animation: moveBackground 10s ease-in-out infinite alternate;
 }
 
@@ -227,6 +227,7 @@ button:active {
 }
 
 #screen {
+    flex-wrap: wrap;          
     margin: 20px;
     gap: 20px;
     font-size: 30px;
@@ -237,6 +238,87 @@ button:active {
     gap: 20px;
     font-size: 30px;
     margin-bottom: 19%;
+}
+
+.mode-container {
+    box-sizing: border-box;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: clamp(16px, 3vw, 25px);
+    background: var(--card);
+    border: var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-container:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.mode-container img {
+    width: clamp(90px, 14vw, 120px);
+    height: clamp(90px, 14vw, 120px);
+    flex-shrink: 0;
+    border-radius: 5px;
+    object-fit: contain;
+    transition: 0.2s ease-in-out;
+}
+
+.mode-container img:hover {
+    transform: scale(1.05);
+}
+
+.mode-container .collum {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+}
+
+.mode-container p {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--soft-text);
+}
+
+.mode-container .green_button {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 10px 22px;
+    font-size: 1rem;
+}
+
+#hardcore_mode {
+    color: var(--card);
+    border-color: var(--complementary);
+    background-color: var(--complementary);
+}
+
+#hardcore_mode:hover {
+    color: var(--complementary);
+    background-color: var(--card);
+    box-shadow: 0 0 10px var(--complementary);
+    transform: var(--tilt);
+}
+
+@media (max-width: 450px) {
+    .mode-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .mode-container .collum {
+        align-items: center;
+        width: 100%;
+    }
 }
 
 footer {
@@ -880,10 +962,20 @@ footer {
     background: var(--card);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
 }
 
 .stat-label {
+    margin-bottom: 10px;
+    font-family: var(--font-title);
     font-size: 0.9rem;
+    font-weight: 800;
     color: var(--soft-text);
 }
 

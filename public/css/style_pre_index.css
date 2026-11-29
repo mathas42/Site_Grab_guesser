@@ -1,4 +1,5 @@
 #block_index {
+    box-sizing: border-box;      
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -37,253 +38,108 @@
 
 #button_block {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
+    flex-flow: row nowrap;
     justify-content: center;
     gap: 12px 18px;
     width: 100%;
-    margin-top: 8px;
-    margin-bottom: 40px;
+    margin: 8px 0 40px;
+}
+
+#white-button {
+    color: var(--green-grab);
+    background: var(--card);
+    border: 2px solid var(--green-grab);
+}
+
+#white-button:hover {
+    color: var(--card);
+    background: var(--green-grab);
 }
 
 .border-bottom {
     border-top: 2px solid var(--green-grab);
 }
 
-.green_button,
-#register {
-    padding: 14px 28px;
-    border: 2px solid var(--green-grab);
-    border-radius: 30px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.green_button {
-    width: min(300px, 100%);
-    height: clamp(56px, 9vw, 70px);
-    font-size: clamp(1rem, 2.6vw, 1.2rem);
-    font-weight: 600;
-}
-
-#register {
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.green_button {
-    color: var(--card);
-    background-color: var(--green-grab);
-}
-
-.white_button,
-#white-button,
-#register {
-    color: var(--green-grab);
-    background-color: var(--card);
-}
-
-#white-button {
-    border: 2px solid var(--green-grab);
-}
-
-.green_button:hover {
-    color: var(--green-grab);
-    background-color: var(--card);
-}
-
-.white_button:hover {
-    color: var(--card);
-    background-color: var(--green-grab);
-}
-
-.green_button:hover,
-.white_button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(0, 177, 79, 0.2);
-}
-
-.green_button:active,
-.white_button:active {
-    transform: translateY(0) scale(0.97);
-}
-
 #game {
+    box-sizing: border-box;
     width: 100%;
     padding: 35px var(--gutter) 50px;
 }
 
-#game_mode,
-#leaderboard {
-    width: 100%;
-    max-width: 1050px;
-    margin: 25px auto;
-    padding-inline: var(--gutter);
-}
-
 .tutorial_title {
+    margin: 0 0 24px;
     padding: 10px 20px;
     border-radius: var(--radius);
     background: rgba(0, 177, 79, 0.1);
     color: var(--green-grab);
+    font-size: clamp(1.5rem, 3.4vw, 1.8rem);
     font-weight: 800;
+    line-height: 1.2;
     text-align: center;
 }
 
-.tutorial_title:hover {
-    color: var(--card);
-}
-
-#game_mode .tutorial_title {
-    margin-bottom: 30px;
-}
-
-.stat-card,
-.mode-container {
-    background: var(--card);
-    border: var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.stat-card:hover,
-.mode-container:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
-}
-
-#stats {
+#stats2 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 25px;
     max-width: 1050px;
     margin-inline: auto;
+    padding: 0 0 40px;
 }
 
-.stat-card {
+#stats2 .stat-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 28px 24px;
+    background: var(--card);
+    border: var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
     text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.stat-card .number {
+#stats2 .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+#stats2 .number {
     margin: 0 auto 14px;
 }
 
-.stat-card:hover .number {
+#stats2 .stat-card:hover .number {
     transform: scale(1.1);
 }
 
-.img-card {
+#stats2 .img-card {
     width: min(250px, 100%);
     height: auto;
     margin-bottom: 14px;
     border-radius: var(--radius);
 }
 
-.stat-label {
+#stats2 .stat-label {
     margin-bottom: 10px;
     font-family: var(--font-title);
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     font-weight: 800;
     color: var(--green-dark-grab);
 }
 
-.stat-value {
+#stats2 .stat-value {
     max-width: 230px;
     font-family: var(--font-text);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--soft-text);
-}
-
-#mode_list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: 25px;
-    padding-top: 20px;
-}
-
-.mode-container {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: clamp(16px, 3vw, 25px);
-}
-
-.mode-container img {
-    width: clamp(90px, 14vw, 120px);
-    height: clamp(90px, 14vw, 120px);
-    flex-shrink: 0;
-    border-radius: 5px;
-    object-fit: contain;
-    transition: 0.2s ease-in-out;
-}
-
-.mode-container img:hover {
-    transform: scale(1.05);
-}
-
-.mode-container .collum {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    min-width: 0;
-}
-
-.mode-container p {
-    margin: 0;
-    font-family: var(--font-text);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--soft-text);
-}
-
-.mode-container .green_button {
-    width: auto;
-    height: auto;
-    padding: 10px 22px;
     font-size: 1rem;
-}
-
-#hardcore_mode {
-    color: var(--card);
-    border-color: var(--complementary);
-    background-color: var(--complementary);
-}
-
-#hardcore_mode:hover {
-    color: var(--complementary);
-    background-color: var(--card);
-    box-shadow: 0 0 10px var(--complementary);
-    transform: var(--tilt);
-}
-
-.leaderboard-description {
-    margin: 10px auto 25px;
-    text-align: center;
+    font-weight: 400;
+    line-height: 1.6;
     color: var(--soft-text);
-}
-
-#leaderboard .flex-center:last-child {
-    margin-top: 20px;
 }
 
 @keyframes titleAppear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -293,40 +149,26 @@
 }
 
 @media (max-width: 768px) {
-    #stats {
+    #stats2 {
         grid-template-columns: 1fr;
         max-width: 400px;
         gap: 18px;
+        padding-top: 30px;
     }
+
     #button_block {
         flex-wrap: wrap;
     }
-}
 
-@media (max-width: 450px) {
-    #mode_list {
-        grid-template-columns: 1fr;
-        padding-inline: 10px;
-        gap: 20px;
+    #stats2 .stat-label {
+        font-size: 1.8rem;
     }
 
-    .mode-container {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        width: 100%;
-        max-width: none;
-        box-sizing: border-box;
+    #stats2 .stat-value {
+        font-size: 1.5rem;
     }
 
-    .mode-container img {
-        width: 150px;
-        height: 150px;
-        object-fit: cover;
-    }
-
-    .mode-container .collum {
-        align-items: center;
-        width: 100%;
+    .tutorial_title{
+        font-size: 2rem;
     }
 }
