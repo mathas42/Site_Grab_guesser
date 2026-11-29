@@ -87,7 +87,7 @@
 
 /*close by x*/
 .x-close {
-    position: absolute;
+    position: fixed;
     top: 8px;
     right: 12px;
     margin: 0;
