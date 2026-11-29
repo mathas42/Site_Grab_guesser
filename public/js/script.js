@@ -380,7 +380,7 @@ function color(price, player_answer) {
     const absDiff = Math.abs(player_answer - price);
     const gap = (absDiff / price) * 100;
 
-    if (Math.abs(gap - 6.7) < 0.01 || Math.abs(gap - 0.67) < 0.01) {
+    if (Math.abs(absDiff - 0.67) < 0.001 || Math.abs(absDiff - 6.7) < 0.001) {
         barre2.style.accentColor = "gold";
         secret_mode();
         return;
@@ -392,11 +392,9 @@ function color(price, player_answer) {
         return;
     }
 
-    //Blue to red ( far to near)
     const t = Math.max(0, Math.min(1, (gap - 1) / 98));
-
-    const red = Math.round(229 + (59 - 229) * t); //red reference : rgb(229,72,77) nearest
-    const green = Math.round(72 + (130 - 72) * t); //blue reference : rgb(59, 130, 246) farest
+    const red = Math.round(229 + (59 - 229) * t);
+    const green = Math.round(72 + (130 - 72) * t);
     const blue = Math.round(77 + (246 - 77) * t);
     barre2.style.accentColor = `rgb(${red}, ${green}, ${blue})`;
 }
