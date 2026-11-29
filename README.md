@@ -448,7 +448,7 @@ This section complements the game by allowing users to learn more about the dish
 
 The API documentation is freely accessible on the website with the path /api-docs .
 It was made with Swagger tool.
-It is divided into four parts : 
+It is divided into four parts :
 
 - Produit (Product) : About dish access and modificaiton.
 
@@ -486,36 +486,11 @@ The following features could be added in future updates to improve the user expe
 
 ## References
 
----
-
-## How to Format Database Schemas in Markdown
-
-Use text-based diagrams to show how tables connect. Keep them simple and readable in plain text:
-
-```mermaid
-sequenceDiagram
-    participant Utilisateur
-    participant Frontend
-    participant Backend
-    participant BaseDeDonnées
-
-    Utilisateur->>Frontend: Requête de connexion
-    Frontend->>Backend: Valider utilisateur
-    Backend->>BaseDeDonnées: Requête données utilisateur
-    BaseDeDonnées-->>Backend: Retour infos utilisateur
-    Backend-->>Frontend: Résultat validation
-    Frontend-->>Utilisateur: Réponse connexion
-```
-
-For more detail, add a relationship reference table documenting foreign keys and delete behavior:
-
-| Parent | Child     | FK Column | Cardinality | ON DELETE | Notes                                |
-| ------ | --------- | --------- | ----------- | --------- | ------------------------------------ |
-| users  | posts     | author_id | 1:N         | CASCADE   | Deleting user deletes their posts    |
-| users  | comments  | author_id | 1:N         | CASCADE   | Deleting user deletes their comments |
-| posts  | comments  | post_id   | 1:N         | CASCADE   | Deleting post deletes its comments   |
-| posts  | post_tags | post_id   | 1:N         | CASCADE   | Junction table for many-to-many      |
-| tags   | post_tags | tag_id    | 1:N         | CASCADE   | Junction table for many-to-many      |
+- Express.js https://expressjs.com
+- MySQL https://dev.mysql.com/doc/
+- Pug. https://pugjs.org
+- bcrypt. https://www.npmjs.com/package/bcrypt
+- GrabFood. https://food.grab.com/my/en/
 
 # Contributing
 
