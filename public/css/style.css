@@ -335,7 +335,9 @@ footer {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     text-align: center;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .stat-card:hover {
@@ -377,7 +379,8 @@ footer {
         flex-direction: column;
     }
 
-    #new,#new2 {
+    #new,
+    #new2 {
         font-size: 30px;
     }
 
@@ -385,7 +388,9 @@ footer {
         display: none;
     }
 
-    h1,h2,h3 {
+    h1,
+    h2,
+    h3 {
         margin: 5px;
     }
 }
@@ -401,7 +406,8 @@ footer {
         max-width: 1400px;
     }
 
-    #screen,#screen-footer {
+    #screen,
+    #screen-footer {
         font-size: 36px;
         gap: 30px;
     }
@@ -428,7 +434,8 @@ footer {
         max-width: 1700px;
     }
 
-    #screen,#screen-footer {
+    #screen,
+    #screen-footer {
         font-size: 44px;
         gap: 35px;
     }
@@ -436,8 +443,8 @@ footer {
     #valider-small,
     .next-class,
     .next2-class {
-        width: 320px;
-        height: 90px;
+        width: 300px;
+        height: 80px;
         font-size: 1.9rem;
     }
 
